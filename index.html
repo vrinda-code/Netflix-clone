@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>StreamFlix — Watch anywhere</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <header id="navbar" class="navbar">
+    <div class="navbar__left">
+      <h1 class="logo">STREAMFLIX</h1>
+      <nav class="nav-links">
+        <a href="#" class="active">Home</a>
+        <a href="#" id="myListLink">My List</a>
+      </nav>
+    </div>
+    <div class="navbar__right">
+      <div class="search-box">
+        <input type="text" id="searchInput" placeholder="Search movies..." />
+        <button id="searchBtn" aria-label="Search">
+          <svg viewBox="0 0 24 24" width="20" height="20"><path fill="currentColor" d="M15.5 14h-.79l-.28-.27a6.5 6.5 0 1 0-.7.7l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0A4.5 4.5 0 1 1 14 9.5 4.5 4.5 0 0 1 9.5 14z"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section id="hero" class="hero">
+    <div class="hero__fade"></div>
+    <div class="hero__content">
+      <h2 id="heroTitle" class="hero__title">Loading...</h2>
+      <p id="heroOverview" class="hero__overview"></p>
+      <div class="hero__buttons">
+        <button id="heroPlayBtn" class="btn btn--primary">▶ Play</button>
+        <button id="heroInfoBtn" class="btn btn--secondary">ⓘ More Info</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ROWS -->
+  <main id="rows" class="rows"></main>
+
+  <!-- MY LIST (empty state) -->
+  <section id="myListSection" class="rows" style="display:none;">
+    <div class="row">
+      <h3 class="row__title">My List</h3>
+      <div id="myListContainer" class="row__list"></div>
+      <p id="myListEmpty" class="empty-msg" style="display:none;">Nothing here yet. Add titles with the + button.</p>
+    </div>
+  </section>
+
+  <!-- MODAL -->
+  <div id="modalOverlay" class="modal-overlay">
+    <div class="modal">
+      <button id="modalClose" class="modal__close" aria-label="Close">✕</button>
+      <div id="modalBackdrop" class="modal__backdrop">
+        <div class="modal__backdrop-fade"></div>
+        <div class="modal__backdrop-content">
+          <h2 id="modalTitle"></h2>
+          <div class="hero__buttons">
+            <button class="btn btn--primary">▶ Play</button>
+            <button id="modalListBtn" class="btn btn--secondary btn--icon">+</button>
+          </div>
+        </div>
+      </div>
+      <div class="modal__body">
+        <div class="modal__meta">
+          <span id="modalRating" class="rating-badge"></span>
+          <span id="modalYear"></span>
+          <span id="modalRuntime"></span>
+        </div>
+        <p id="modalOverview" class="modal__overview"></p>
+        <p class="modal__genres"><span class="meta-label">Genres:</span> <span id="modalGenres"></span></p>
+      </div>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <p>Built by <span id="authorName">you</span> as a portfolio project. Movie data via <a href="https://www.themoviedb.org/" target="_blank" rel="noopener">TMDB</a>. Not affiliated with Netflix.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
